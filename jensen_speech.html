@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黃仁勳金句英語特訓 - 核心句型互動學習網頁</title>
+    <meta name="description" content="精選輝達（NVIDIA）創辦人黃仁勳（Jensen Huang）在史丹佛等地的經典演講句型，結合3D粒子背景、互動單字拼圖、TTS語音發音與寫作練習，助您掌握極具渲染力的商業與勵志英語口說句型。">
+    <!-- Google Fonts: Outfit for English, Noto Sans TC for Chinese -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for interactive icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style sheet -->
+    <link rel="stylesheet" href="jensen_speech.css">
+</head>
+<body>
+
+    <!-- 3D Interactive WebGL Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Main Wrapper with Glassmorphism grid -->
+    <div class="app-wrapper">
+        
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="brand">
+                    <i class="fa-solid fa-cube logo-icon"></i>
+                    <div class="brand-text">
+                        <h1>Jensen's Speech</h1>
+                        <span>黃仁勳英語特訓互動網頁</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <!-- Speech Voice Selector & Rate Controls -->
+                    <div class="speech-controls">
+                        <label for="voice-select"><i class="fa-solid fa-volume-high"></i> 語音</label>
+                        <select id="voice-select" class="control-select">
+                            <option value="en-US">美式英語 (US)</option>
+                            <option value="en-GB">英式英語 (GB)</option>
+                        </select>
+                        <label for="rate-range"><i class="fa-solid fa-gauge-high"></i> 語速</label>
+                        <input type="range" id="rate-range" min="0.5" max="1.5" step="0.1" value="0.9" class="control-slider">
+                        <span id="rate-value">0.9x</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="app-main">
+            
+            <!-- Hero Panel (Speech Highlights & Quote Player) -->
+            <section class="hero-panel glass-card">
+                <div class="hero-content">
+                    <div class="hero-text-side">
+                        <span class="badge">Jensen Huang Stanford Speech</span>
+                        <h2>磨難與韌性：塑造未來的力量</h2>
+                        <p class="hero-intro">
+                            「我不希望你們凡事順利，我希望你們經歷足夠的痛苦與磨難。」輝達創辦人黃仁勳的經典演講打動了無數人。本網頁為您整理了演講中<b>最核心、最實用</b>的 8 個金句型，快來一邊聆聽他的發音，一邊動手練習吧！
+                        </p>
+                        
+                        <!-- Mini Quote Player -->
+                        <div class="quote-player" id="main-quote-player">
+                            <div class="quote-text-wrap">
+                                <p class="english-quote" id="featured-quote-en">"I wish upon you plenty of suffering."</p>
+                                <p class="chinese-quote" id="featured-quote-zh">「我祝願你們經歷足夠的磨難。」</p>
+                            </div>
+                            <button class="play-btn" id="btn-play-featured" title="播放原句音訊">
+                                <i class="fa-solid fa-play"></i> 播放金句
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-image-side">
+                        <img src="assets/images/jensen_inspired_speech.png" alt="Jensen Huang Visionary Speech" id="visual-illustration" class="illustration-img">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Learning Grid (Sidebar + Card Detail) -->
+            <div class="learning-grid">
+                
+                <!-- Sidebar: Sentence Patterns List -->
+                <aside class="sidebar glass-card">
+                    <h3><i class="fa-solid fa-list-ul"></i> 核心句型目錄</h3>
+                    <nav class="patterns-nav" id="patterns-list">
+                        <!-- Rendered dynamically by javascript -->
+                    </nav>
+                </aside>
+
+                <!-- Main Content: Pattern Detail & Interactive Exercises -->
+                <section class="detail-panel glass-card" id="pattern-detail-card">
+                    
+                    <!-- Top Section: Pattern Definition -->
+                    <div class="pattern-header">
+                        <div class="pattern-title-area">
+                            <span class="pattern-number" id="detail-number">Pattern #1</span>
+                            <h2 class="pattern-formula" id="detail-formula">Formula text here</h2>
+                            <p class="pattern-meaning" id="detail-meaning">句型中文解釋</p>
+                        </div>
+                        <div class="pattern-tag-area">
+                            <span class="theme-tag" id="detail-theme-tag">韌性思維</span>
+                        </div>
+                    </div>
+
+                    <!-- Layout: Two Columns (Grammar & Illustration + Practice Area) -->
+                    <div class="pattern-content">
+                        
+                        <!-- Left Column: Grammar Details and Audio Examples -->
+                        <div class="grammar-col">
+                            <div class="info-block">
+                                <h4><i class="fa-solid fa-graduation-cap"></i> 句型解析與用法</h4>
+                                <p class="grammar-desc" id="detail-explanation">此句型主要用於...</p>
+                            </div>
+
+                            <div class="examples-block">
+                                <h4><i class="fa-solid fa-circle-play"></i> 經典金句與實用例句</h4>
+                                <div class="example-item active-example" id="ex-original">
+                                    <div class="ex-header">
+                                        <span class="ex-badge original">演講金句</span>
+                                        <button class="icon-play-btn speak-btn" data-target="original-text"><i class="fa-solid fa-volume-high"></i></button>
+                                    </div>
+                                    <p class="ex-english" id="original-text">I don't know how to teach it to you except for I hope suffering happens to you.</p>
+                                    <p class="ex-chinese" id="original-zh">我不知道該如何教你們，除了希望痛苦發生在你們身上。</p>
+                                </div>
+
+                                <div class="example-item" id="ex-practice-1">
+                                    <div class="ex-header">
+                                        <span class="ex-badge practice">日常應用例句 1</span>
+                                        <button class="icon-play-btn speak-btn" data-target="practice-1-text"><i class="fa-solid fa-volume-high"></i></button>
+                                    </div>
+                                    <p class="ex-english" id="practice-1-text">One of his best traits is that he always keeps learning.</p>
+                                    <p class="ex-chinese" id="practice-1-zh">他最好的特質之一是他總是保持學習。</p>
+                                </div>
+
+                                <div class="example-item" id="ex-practice-2">
+                                    <div class="ex-header">
+                                        <span class="ex-badge practice">日常應用例句 2</span>
+                                        <button class="icon-play-btn speak-btn" data-target="practice-2-text"><i class="fa-solid fa-volume-high"></i></button>
+                                    </div>
+                                    <p class="ex-english" id="practice-2-text">We have no choice but to adapt to the new policy.</p>
+                                    <p class="ex-chinese" id="practice-2-zh">我們別無選擇，只能適應新的政策。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Interactive Practice Game -->
+                        <div class="practice-col">
+                            
+                            <!-- Game Block: Word Arranger -->
+                            <div class="interactive-game-box">
+                                <div class="game-header">
+                                    <h4><i class="fa-solid fa-puzzle-piece"></i> 互動造句拼圖</h4>
+                                    <span class="game-hint">請點選下方單字，組裝出正確句子：</span>
+                                </div>
+                                <p class="game-question-zh" id="game-chinese-prompt">中文提示句子</p>
+                                
+                                <!-- Sentence slots -->
+                                <div class="sentence-slots-container" id="sentence-slots">
+                                    <!-- Selected words will appear here -->
+                                    <div class="placeholder-text">點選下方單字方塊拼裝句子...</div>
+                                </div>
+
+                                <!-- Words Palette -->
+                                <div class="words-palette" id="words-palette">
+                                    <!-- Randomized word tokens will be generated here -->
+                                </div>
+
+                                <div class="game-actions">
+                                    <button class="game-btn verify-btn" id="btn-verify-sentence">
+                                        <i class="fa-solid fa-square-check"></i> 檢查解答
+                                    </button>
+                                    <button class="game-btn reset-btn" id="btn-reset-game">
+                                        <i class="fa-solid fa-rotate-left"></i> 重設
+                                    </button>
+                                    <button class="game-btn hint-btn" id="btn-hint-game">
+                                        <i class="fa-solid fa-lightbulb"></i> 提示
+                                    </button>
+                                </div>
+                                <div class="game-feedback" id="game-feedback-message"></div>
+                            </div>
+
+                            <!-- Writing Sandbox Area -->
+                            <div class="writing-sandbox-box">
+                                <div class="sandbox-header">
+                                    <h4><i class="fa-solid fa-pen-nib"></i> 造句沙盒練習</h4>
+                                    <span class="sandbox-hint">用這個句型寫個句子吧：</span>
+                                </div>
+                                <div class="sandbox-input-area">
+                                    <textarea id="sandbox-textarea" placeholder="在此處輸入你自己用此句型創作的英文句子..."></textarea>
+                                </div>
+                                <div class="sandbox-actions">
+                                    <button class="game-btn check-btn" id="btn-sandbox-check">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i> 顯示參考解答與對照
+                                    </button>
+                                    <button class="game-btn clear-btn" id="btn-sandbox-clear">
+                                        <i class="fa-solid fa-trash-can"></i> 清除
+                                    </button>
+                                </div>
+                                <div class="sandbox-compare-box" id="sandbox-compare-area" style="display: none;">
+                                    <h5>參考金句結構對照：</h5>
+                                    <code class="formula-pattern" id="sandbox-formula-structure">One of my [Noun(plural)] is that [Subject] [Verb]...</code>
+                                    <h5>熱門創作靈感例句：</h5>
+                                    <p class="inspiration-item" id="sandbox-sample-en">"One of the key factors to success is that you must remain resilient."</p>
+                                    <p class="inspiration-item-zh" id="sandbox-sample-zh">(成功的關鍵因素之一是，你必須保持韌性。)</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+        </main>
+        
+        <!-- Web Footer -->
+        <footer class="app-footer">
+            <p>© 2026 黃仁勳英語金句特訓網頁. All rights reserved. 3D WebGL Visualization powered by Three.js.</p>
+        </footer>
+        
+    </div>
+
+    <!-- Include Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Custom JS code -->
+    <script src="jensen_speech.js"></script>
+</body>
+</html>
